@@ -1,0 +1,14 @@
+# Private environment configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Local files
+.DS_Store
+*.log
