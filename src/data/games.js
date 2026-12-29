@@ -8,7 +8,7 @@ export const GAMES = [
     description:
       "Take turns removing wooden blocks and stacking them on top without toppling the tower.",
     image:
-      "https://images.unsplash.com/photo-1606503153255-59d8b8b821c3?auto=format&fit=crop&w=900&q=85",
+      "https://images.pexels.com/photos/8791160/pexels-photo-8791160.jpeg?cs=srgb&dl=pexels-ai25studio-8791160.jpg&fm=jpg",
     tag: "Crowd favourite",
   },
   {
