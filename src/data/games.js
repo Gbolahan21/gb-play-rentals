@@ -2,10 +2,11 @@
 export const GAMES = [
   {
     id: "jenga",
-    name: "Giant Jenga",
-    category: "Outdoor fun",
+    name: "Wooden Jenga",
+    category: "Outdoor & Picnic Fun",
     price: 3500,
-    description: "A thrilling tower-stacking challenge for friends and family.",
+    description:
+      "Take turns removing wooden blocks and stacking them on top without toppling the tower.",
     image:
       "https://images.unsplash.com/photo-1606503153255-59d8b8b821c3?auto=format&fit=crop&w=900&q=85",
     tag: "Crowd favourite",
