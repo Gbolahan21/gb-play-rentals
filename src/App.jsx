@@ -87,11 +87,7 @@ function App() {
   const handleRemoveItem = useCallback(
     (gameId) => {
       if (items.length === 1) {
-        setCustomer((current) => ({
-          ...current,
-          startDate: "",
-          endDate: "",
-        }));
+        setCustomer(INITIAL_CUSTOMER);
       }
 
       removeItem(gameId);
@@ -104,11 +100,7 @@ function App() {
       const item = items.find((game) => game.id === gameId);
 
       if (items.length === 1 && item && item.quantity + changeBy <= 0) {
-        setCustomer((current) => ({
-          ...current,
-          startDate: "",
-          endDate: "",
-        }));
+        setCustomer(INITIAL_CUSTOMER);
       }
 
       updateQuantity(gameId, changeBy);
