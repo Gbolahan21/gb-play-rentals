@@ -84,6 +84,38 @@ function App() {
     setCustomer((current) => ({ ...current, [field]: value }));
   }, []);
 
+  const handleRemoveItem = useCallback(
+    (gameId) => {
+      if (items.length === 1) {
+        setCustomer((current) => ({
+          ...current,
+          startDate: "",
+          endDate: "",
+        }));
+      }
+
+      removeItem(gameId);
+    },
+    [items.length, removeItem],
+  );
+
+  const handleQuantityChange = useCallback(
+    (gameId, changeBy) => {
+      const item = items.find((game) => game.id === gameId);
+
+      if (items.length === 1 && item && item.quantity + changeBy <= 0) {
+        setCustomer((current) => ({
+          ...current,
+          startDate: "",
+          endDate: "",
+        }));
+      }
+
+      updateQuantity(gameId, changeBy);
+    },
+    [items, updateQuantity],
+  );
+
   const handleAddToCart = useCallback(
     (gameId) => {
       addItem(gameId);
@@ -130,8 +162,8 @@ function App() {
           totals={totals}
           customer={customer}
           onCustomerChange={updateCustomer}
-          onQuantityChange={updateQuantity}
-          onRemove={removeItem}
+          onQuantityChange={handleQuantityChange}
+          onRemove={handleRemoveItem}
           onBrowse={() => navigate("games")}
           onCheckout={handleCheckout}
         />
