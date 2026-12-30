@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from "react";
 import { GAMES } from "./data/games";
 import { useCart } from "./hooks/useCart";
@@ -19,18 +20,41 @@ const INITIAL_CUSTOMER = {
   name: "",
   phone: "",
   location: "",
-  date: "",
+  startDate: "",
+  endDate: "",
   notes: "",
 };
+
+function calculateRentalDays(startDate, endDate) {
+  if (!startDate || !endDate) return 1;
+
+  const start = startDate.split("-").map(Number);
+  const end = endDate.split("-").map(Number);
+
+  const startTime = Date.UTC(start[0], start[1] - 1, start[2]);
+  const endTime = Date.UTC(end[0], end[1] - 1, end[2]);
+
+  const difference = Math.round(
+    (endTime - startTime) / (1000 * 60 * 60 * 24),
+  );
+
+  return difference >= 0 ? difference + 1 : 1;
+}
 
 function App() {
   const [currentPage, setCurrentPage] = useState("home");
   const [customer, setCustomer] = useState(INITIAL_CUSTOMER);
   const [notification, setNotification] = useState("");
-  const { items, itemCount, addItem, updateQuantity, removeItem } = useCart();
-  const totals = useOrderTotals(items);
 
-  // Automatically dismiss the notification after 3 seconds.
+  const { items, itemCount, addItem, updateQuantity, removeItem } = useCart();
+
+  const rentalDays = calculateRentalDays(
+    customer.startDate,
+    customer.endDate,
+  );
+
+  const totals = useOrderTotals(items, rentalDays);
+
   useEffect(() => {
     if (!notification) return;
 
@@ -60,7 +84,6 @@ function App() {
     setCustomer((current) => ({ ...current, [field]: value }));
   }, []);
 
-  // Add game and display notification.
   const handleAddToCart = useCallback(
     (gameId) => {
       addItem(gameId);
@@ -79,7 +102,21 @@ function App() {
   const handleCheckout = useCallback(() => {
     if (!items.length) return;
 
-    const whatsappUrl = createWhatsAppOrderUrl({ items, totals, customer });
+    if (
+      !customer.startDate ||
+      !customer.endDate ||
+      customer.endDate < customer.startDate
+    ) {
+      setNotification("Please select valid rental dates.");
+      return;
+    }
+
+    const whatsappUrl = createWhatsAppOrderUrl({
+      items,
+      totals,
+      customer,
+    });
+
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   }, [customer, items, totals]);
 
@@ -115,6 +152,7 @@ function App() {
           {(currentPage === "home" || currentPage === "how-it-works") && (
             <HowItWorks />
           )}
+
           {currentPage === "home" && (
             <CallToAction onBrowse={() => navigate("games")} />
           )}
