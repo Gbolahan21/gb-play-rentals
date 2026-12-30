@@ -85,6 +85,14 @@ function OrderSummary({ totals, customer, onCustomerChange, onCheckout }) {
           rows="2"
         />
       </label>
+      <div className="game-guide-note">
+        <h4>🎲 Your Game Guide Is Included!</h4>
+        <p>
+          After your payment is successful and your order is confirmed,
+          we&apos;ll send you a PDF game guide with instructions on how to
+          play your rented games.
+        </p>
+      </div>
       <button
         className="btn primary full"
         onClick={onCheckout}
